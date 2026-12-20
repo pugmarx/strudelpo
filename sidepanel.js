@@ -274,10 +274,24 @@
     };
 
     try {
+      // Always read the live strudel.cc editor so manual user edits are never overwritten
+      let promptForAgent = query;
+      try {
+        const active = await window.StrudelTools.getActivePattern();
+        if (active && active.ok && typeof active.code === 'string' && active.code.trim()) {
+          promptForAgent =
+            `${query}\n\n` +
+            `[Current code in strudel.cc editor — treat this as the latest source of truth, including any manual edits:]\n` +
+            `\`\`\`js\n${active.code}\n\`\`\``;
+        }
+      } catch (_) {
+        // Proceed with raw query if tab isn't readable yet
+      }
+
       await window.StrudelAgentLoop.runAgentLoop({
         provider: settings.provider,
         settings,
-        userQuery: query,
+        userQuery: promptForAgent,
         history,
         callGemini: window.LLMClients.callGemini,
         callOllama: window.LLMClients.callOllama,
