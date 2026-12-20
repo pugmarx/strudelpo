@@ -53,7 +53,7 @@
       label: 'Next Level (Layered)',
       items: [
         {
-          title: 'Streets of Philadelphia (88 BPM)',
+          title: 'Sparse 80s Ballad (88 BPM)',
           desc: 'Sparse kick, crisp snare, warm pad, subtle ghost hats.',
           code: [
             'setcps(0.366667)',
