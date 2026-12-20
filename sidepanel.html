@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strudel PO</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-title">
+      <span class="logo">~</span>
+      <span>Strudel PO</span>
+    </div>
+    <div class="header-actions">
+      <label class="toggle-label" title="Show behind-the-scenes tool calls and thoughts">
+        <input id="showToolsToggle" type="checkbox" checked />
+        <span>Tools</span>
+      </label>
+      <button id="homeBtn" class="icon-btn" title="Back to starter beats">Home</button>
+      <button id="clearBtn" class="icon-btn" title="Clear conversation">Clear</button>
+      <button id="settingsBtn" class="icon-btn" title="Settings">Settings</button>
+    </div>
+  </header>
+
+  <div id="lcdBar" class="lcd-bar" data-state="idle" aria-live="polite">
+    <div class="lcd-left">
+      <svg id="lcdGlyph" class="lcd-glyph" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"></svg>
+      <div class="lcd-ticker">
+        <span id="lcdLabel" class="lcd-label">RDY</span>
+      </div>
+    </div>
+    <div class="lcd-bars" aria-hidden="true">
+      <span class="lcd-seg"></span>
+      <span class="lcd-seg"></span>
+      <span class="lcd-seg"></span>
+      <span class="lcd-seg"></span>
+      <span class="lcd-seg"></span>
+      <span class="lcd-seg"></span>
+      <span class="lcd-seg"></span>
+      <span class="lcd-seg"></span>
+    </div>
+    <span class="lcd-led" aria-hidden="true"></span>
+  </div>
+
+  <div class="po-strip" role="toolbar" aria-label="Strudel transport and FX controls">
+    <button id="playBtn" class="po-btn po-btn-accent" title="Play / Update active pattern">▶ PLAY</button>
+    <button id="stopBtn" class="po-btn" title="Stop playback">■ STOP</button>
+    <button id="halfBtn" class="po-btn" title="Halve tempo (0.5x)">½×</button>
+    <button id="doubleBtn" class="po-btn" title="Double tempo (2x)">2×</button>
+    <button id="fxToggleBtn" class="po-btn po-btn-fx" title="Toggle global FX knobs">
+      <span>FX</span>
+      <span id="fxDot" class="po-dot hidden"></span>
+    </button>
+  </div>
+
+  <section id="fxPanel" class="fx-panel hidden" aria-label="Global FX controls">
+    <div class="fx-row">
+      <label for="fxRoom">ROOM</label>
+      <input id="fxRoom" type="range" min="0" max="0.65" step="0.05" value="0" />
+      <span id="fxRoomVal" class="fx-val">0.00</span>
+    </div>
+    <div class="fx-row">
+      <label for="fxDelay">DELAY</label>
+      <input id="fxDelay" type="range" min="0" max="0.55" step="0.05" value="0" />
+      <span id="fxDelayVal" class="fx-val">0.00</span>
+    </div>
+    <div class="fx-row">
+      <label for="fxLpf">LPF</label>
+      <input id="fxLpf" type="range" min="1200" max="8000" step="25" value="8000" />
+      <span id="fxLpfVal" class="fx-val">8000</span>
+    </div>
+    <div class="fx-row">
+      <label for="fxGain">GAIN</label>
+      <input id="fxGain" type="range" min="0.6" max="1.15" step="0.05" value="1" />
+      <span id="fxGainVal" class="fx-val">1.00</span>
+    </div>
+    <div class="fx-footer">
+      <span class="fx-hint">Applies globally via all(...)</span>
+      <button id="fxResetBtn" class="po-btn" type="button">RESET</button>
+    </div>
+  </section>
+
+  <section id="settingsPanel" class="settings-panel hidden">
+    <div class="field">
+      <label for="providerSelect">LLM Provider</label>
+      <select id="providerSelect">
+        <option value="gemini">Google Gemini</option>
+        <option value="ollama">Local Ollama</option>
+      </select>
+    </div>
+
+    <div id="geminiFields">
+      <div class="field">
+        <label for="geminiModelInput">Gemini Model</label>
+        <input id="geminiModelInput" type="text" placeholder="gemini-3.5-flash-lite" />
+      </div>
+      <div class="field">
+        <label for="geminiKeyInput">Gemini API Key</label>
+        <input id="geminiKeyInput" type="password" placeholder="AIza..." />
+      </div>
+    </div>
+
+    <div id="ollamaFields" class="hidden">
+      <div class="field">
+        <label for="ollamaModelInput">Ollama Model</label>
+        <input id="ollamaModelInput" type="text" placeholder="llama3.2" />
+        <span class="field-hint">Tip: llama3.2 (3B) can skip tools; qwen2.5:7b or llama3.1:8b are more reliable.</span>
+      </div>
+      <div class="field">
+        <label for="ollamaUrlInput">Ollama Base URL</label>
+        <input id="ollamaUrlInput" type="text" placeholder="http://localhost:11434" />
+      </div>
+    </div>
+
+    <div class="settings-footer">
+      <button id="saveSettingsBtn" class="primary-btn">Save</button>
+      <span id="settingsStatus" class="status-text"></span>
+    </div>
+  </section>
+
+  <main id="chatLog" class="chat-log"></main>
+
+  <footer class="composer">
+    <textarea
+      id="promptInput"
+      rows="2"
+      placeholder="e.g. Make a 124 BPM acid bassline in F minor with Euclidean hats..."
+    ></textarea>
+    <button id="sendBtn" class="primary-btn">Send</button>
+  </footer>
+
+  <script src="src/music_math.js"></script>
+  <script src="src/strudel_validator.js"></script>
+  <script src="src/strudel_tools.js"></script>
+  <script src="src/presets.js"></script>
+  <script src="src/llm_clients.js"></script>
+  <script src="src/agent_loop.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+Build a simple Agentic AI Chrome Extension (Manifest V3, Side Panel UI) for live-coding music
+    on strudel.cc.                                                                                 
+    
+    Requirements:
+    1. Keep the UI and code very simple, supporting Google Gemini (default: gemini-3.5-flash-lite)
+    and Local Ollama (default: llama3.2).                                                          
+    2. Implement a multi-turn agent loop that carries the full interaction history across turns:
+    Query -> LLM response -> tool call -> tool result -> next LLM call -> ... -> final answer.     
+    3. Display the full reasoning chain live in the Side Panel: show each tool call (name +        
+    arguments) and its tool result, not just the final answer.                                     
+    4. Write 4 custom tools with clear names, JSON schemas, and helpful error messages:
+       - get_active_pattern(): reads the current Strudel code from the active strudel.cc tab.      
+       - music_math({ mode, ... }): exact calculations for bpm_to_cps, euclidean rhythm steps, and 
+       musical scales/chords.                                                                      
+       - validate_strudel_code({ code }): checks balanced brackets/quotes/parens and common Strudel
+       syntax issues, returning specific actionable errors so the agent can self-correct.
+       - apply_to_strudel({ code, play }): writes the verified pattern into the strudel.cc editor
+       and optionally triggers Play/Update.
+    5. Also add basic unit tests for the math/validation tools and syntax checks.
+
+

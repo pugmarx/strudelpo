@@ -1,0 +1,8 @@
+{
+  "name": "strudel-agent",
+  "version": "1.0.0",
+  "description": "Agentic AI Chrome Extension (MV3, Side Panel) for live-coding music on strudel.cc",
+  "scripts": {
+    "test": "node tests/tools.test.js"
+  }
+}
